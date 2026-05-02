@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Chikuuuuu ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container"></div>
+
+    <!-- Landing Page -->
+    <section id="landing" class="landing-section">
+        <div class="landing-content">
+            <div class="qr-container">
+                <img src="images/cartoon/bubu-dudu.gif" alt="Bubu Dudu" class="bubu-qr">
+                <div class="qr-code">
+                    <div id="qrcode-landing"></div>
+                    <p>Scan to Enter Our Cute Love World 🐻💖</p>
+                </div>
+            </div>
+            <button class="enter-btn" onclick="enterLoveStory()">Enter Love Story ❤️</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Welcome Section -->
+        <section class="welcome-section staged-section staged-first">
+            <div class="welcome-content">
+                <img src="images/cartoon/dudu-hug-bubu-dudu-kiss.gif" alt="Bubu Dudu Hug" class="welcome-gif">
+                <h1 class="birthday-title">Happy Birthday My Love ❤️</h1>
+                <h2 class="birthday-subtitle">Happy 22nd Birthday My Cutie 🎂💖</h2>
+                <p class="welcome-text">22 years of your beautiful life… and I'm so lucky to be part of it</p>
+                <p class="sub-welcome-text">This little world is made only for you, because you are my everything 💕</p>
+                <div class="from-love">From: MOTU 💕</div>
+            </div>
+        </section>
+
+        <!-- Love Message Section -->
+        <section class="love-message-section staged-section staged-second">
+            <div class="message-content">
+                <div class="typing-container">
+                    <p id="loveMessage" class="love-text"></p>
+                </div>
+                <img src="images/cartoon/bubu-dudu-love-bubu-kiss.gif" alt="Dudu and Bubu Kissing" class="message-image">
+            </div>
+        </section>
+
+        <!-- Romantic Photo Section -->
+        <section class="romantic-photo-section">
+            <h2 class="section-title">From 2004 To 2026, My Forever Love 💖</h2>
+            <div class="romantic-photo-frame">
+                <img src="images/highlight/special-birthday.png" alt="Beautiful birthday journey from childhood to today" class="romantic-photo">
+                <div class="romantic-photo-caption">Every year made you more beautiful, and every day made me love you more.</div>
+            </div>
+        </section>
+
+        <!-- Memories Gallery -->
+        <section class="memories-section">
+            <h2 class="section-title">Our Beautiful Memories 📸💕</h2>
+            <div class="gallery-wrapper">
+                <div class="gallery-grid">
+                    <div class="memory-item">
+                        <div class="memory-card">
+                            <img src="images/personal/IMG_6761.PNG" alt="Memory 1" class="memory-photo">
+                            <div class="memory-overlay">💕</div>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="memory-card">
+                            <img src="images/personal/WhatsApp Image 2026-04-30 at 4.12.04 PM (1).jpeg" alt="Memory 2" class="memory-photo">
+                            <div class="memory-overlay">🥰</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons I Love You -->
+        <section class="reasons-section">
+            <h2 class="section-title">Why I Love You So Much 💕</h2>
+            <div class="reasons-container">
+                <div class="reason-card" data-reason="1">
+                    <img src="images/cartoon/cute.gif" alt="Cute">
+                    <p>I love your smile 😍</p>
+                </div>
+                <div class="reason-card" data-reason="2">
+                    <img src="images/cartoon/bubu-dudu.gif" alt="Love">
+                    <p>I love how you care 💕</p>
+                </div>
+                <div class="reason-card" data-reason="3">
+                    <img src="images/cartoon/cute.webp" alt="Cute">
+                    <p>I love your cute anger 😄</p>
+                </div>
+                <div class="reason-card" data-reason="4">
+                    <img src="images/cartoon/dudu-bubu-love-gif.gif" alt="Love">
+                    <p>I love your laugh 🤗</p>
+                </div>
+                <div class="reason-card" data-reason="5">
+                    <img src="images/cartoon/i-love-you.gif" alt="Love">
+                    <p>I love your kindness 🌟</p>
+                </div>
+                <div class="reason-card" data-reason="6">
+                    <img src="images/cartoon/beat.webp" alt="Heartbeat">
+                    <p>I love your everything ❤️</p>
+                </div>
+                <div class="reason-card" data-reason="7">
+                    <img src="images/cartoon/awww-bubu.gif" alt="Love">
+                    <p>I love your voice 🎵</p>
+                </div>
+                <div class="reason-card" data-reason="8">
+                    <img src="images/cartoon/besos.gif" alt="Kisses">
+                    <p>I love your hugs 🤗</p>
+                </div>
+                <div class="reason-card" data-reason="9">
+                    <img src="images/cartoon/cute.gif" alt="Cute">
+                    <p>I love your intelligence 🧠</p>
+                </div>
+                <div class="reason-card" data-reason="10">
+                    <img src="images/cartoon/dudu-hug-bubu-dudu-kiss.gif" alt="Hug">
+                    <p>I love your presence ✨</p>
+                </div>
+                <div class="reason-card" data-reason="11">
+                    <img src="images/cartoon/i-love-you.gif" alt="Love">
+                    <p>I love your dreams 🌙</p>
+                </div>
+                <div class="reason-card" data-reason="12">
+                    <img src="images/cartoon/tonibear-bubu.gif" alt="Love">
+                    <p>I love you unconditionally 💕</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title">Our Love Story Timeline 🕰️💕</h2>
+            <div class="timeline-wrapper">
+                <div class="timeline-container">
+                    <div class="timeline-item no-image">
+                        <div class="timeline-icon">💬</div>
+                        <div class="timeline-content">
+                            <h3>First Talk</h3>
+                            <p>17 April 2024</p>
+                            <p>The beginning of something magical</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">💕</div>
+                        <div class="timeline-content">
+                            <h3>First Meet</h3>
+                            <p>When dreams became reality</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">🎉</div>
+                        <div class="timeline-content">
+                            <h3>Special Memories</h3>
+                            <p>Every moment with you is precious</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">🎂</div>
+                        <div class="timeline-content">
+                            <h3>Today - 22nd Birthday</h3>
+                            <p>Celebrating you, my love</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surprise Section -->
+        <section class="surprise-section">
+            <button class="surprise-btn" onclick="showSurprise()">Click for Surprise 🎁</button>
+            <div id="surpriseContent" class="surprise-content hidden">
+                <img src="images/cartoon/tonibear-bubu.gif" alt="Celebration" class="surprise-gif">
+                <div class="surprise-message">
+                    <h3>You just turned 22 today,</h3>
+                    <p>but for me, every moment with you feels timeless ❤️</p>
+                    <p>I promise to stand by you,</p>
+                    <p>make you smile,</p>
+                    <p>and love you more every single day.</p>
+                    <p class="final-love">You are my forever favorite 💖</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Interaction -->
+        <section class="fun-section">
+            <h2 class="section-title">Do you love me? 🥰</h2>
+            <div class="fun-buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes 😍</button>
+                <button class="no-btn" id="noBtn" onmouseover="runAway()">No 😅</button>
+            </div>
+            <div id="heartsExplosion" class="hearts-explosion hidden"></div>
+        </section>
+
+        <!-- Music Control -->
+        <div class="music-control">
+            <button id="musicBtn" onclick="toggleMusic()">
+                <span id="musicIcon">🎵</span>
+                <span id="musicText">Play Music</span>
+            </button>
+            <div class="music-status" id="musicStatus">Music Off</div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Happy 22nd Birthday CHIKUUUUU ❤️</p>
+            <p>Born: 4 MAY 2004 🎂</p>
+            <p>With all my love, MOTU 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

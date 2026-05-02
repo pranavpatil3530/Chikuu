@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday QR Code Generator</title>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #e8f4ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #666;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff1493;
+        }
+        .generate-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+        }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            border: 3px solid #ff69b4;
+        }
+        .instructions {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #ff1493;
+            margin-bottom: 10px;
+        }
+        .instructions ol {
+            color: #666;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        .heart {
+            color: #ff69b4;
+            font-size: 24px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎂 Birthday QR Generator 💕</h1>
+        
+        <div class="input-group">
+            <label for="website-url">Enter Your Website URL:</label>
+            <input type="url" id="website-url" placeholder="https://your-birthday-site.netlify.app" value="">
+        </div>
+        
+        <button class="generate-btn" onclick="generateQR()">Generate QR Code 🎁</button>
+        
+        <div id="qrcode"></div>
+        
+        <div class="instructions">
+            <h3>📱 How to Use:</h3>
+            <ol>
+                <li>Deploy your birthday website to Netlify or GitHub Pages</li>
+                <li>Copy the live URL (e.g., https://chikuu-birthday.netlify.app)</li>
+                <li>Paste it in the box above</li>
+                <li>Click "Generate QR Code"</li>
+                <li>Right-click and save the QR code image</li>
+                <li>Print and share with your love! <span class="heart">❤️</span></li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        function generateQR() {
+            const url = document.getElementById('website-url').value;
+            const qrcodeDiv = document.getElementById('qrcode');
+            
+            if (!url) {
+                alert('Please enter a website URL');
+                return;
+            }
+            
+            // Clear previous QR code
+            qrcodeDiv.innerHTML = '';
+            
+            // Generate new QR code
+            new QRCode(qrcodeDiv, {
+                text: url,
+                width: 200,
+                height: 200,
+                colorDark: '#ff1493',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // Add decorative hearts around QR code
+            qrcodeDiv.style.position = 'relative';
+            qrcodeDiv.innerHTML += '<div style="position: absolute; top: -10px; left: -10px; font-size: 24px;">💕</div>';
+            qrcodeDiv.innerHTML += '<div style="position: absolute; top: -10px; right: -10px; font-size: 24px;">💖</div>';
+            qrcodeDiv.innerHTML += '<div style="position: absolute; bottom: -10px; left: -10px; font-size: 24px;">🐻</div>';
+            qrcodeDiv.innerHTML += '<div style="position: absolute; bottom: -10px; right: -10px; font-size: 24px;">❤️</div>';
+        }
+        
+        // Auto-generate on page load if URL is provided
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const url = urlParams.get('url');
+            if (url) {
+                document.getElementById('website-url').value = url;
+                generateQR();
+            }
+        });
+    </script>
+</body>
+</html>
