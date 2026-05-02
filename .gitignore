@@ -2,10 +2,6 @@
 .DS_Store
 Thumbs.db
 
-# Ignore any music files (add them manually if needed)
-*.mp3
-*.wav
-*.ogg
 
 # Ignore any temporary files
 *.tmp
