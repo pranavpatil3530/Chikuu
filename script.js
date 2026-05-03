@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     animateTimeline();
     animateMemoryCards();
     createSparkles();
+    initNoButtonRunAway();
 });
 
 // Generate QR Code for landing page
@@ -280,19 +281,32 @@ function sayYes() {
     setTimeout(() => message.remove(), 3000);
 }
 
-// Fun interaction - No button runs away
+// Fun interaction - No button runs away (touch + hover; see initNoButtonRunAway)
 function runAway() {
     const noBtn = document.getElementById('noBtn');
-    const maxX = window.innerWidth - noBtn.offsetWidth - 100;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 100;
-    
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
-    
+    if (!noBtn) return;
+
+    const margin = 12;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const btnW = noBtn.offsetWidth || 88;
+    const btnH = noBtn.offsetHeight || 48;
+
+    const minX = margin;
+    const maxX = vw - btnW - margin;
+    const minY = margin;
+    const maxY = vh - btnH - margin;
+
+    const rangeX = Math.max(0, maxX - minX);
+    const rangeY = Math.max(0, maxY - minY);
+    const randomX = minX + Math.random() * rangeX;
+    const randomY = minY + Math.random() * rangeY;
+
     noBtn.style.position = 'fixed';
-    noBtn.style.left = randomX + 'px';
-    noBtn.style.top = randomY + 'px';
+    noBtn.style.left = `${randomX}px`;
+    noBtn.style.top = `${randomY}px`;
     noBtn.style.transition = 'all 0.3s ease';
+    noBtn.style.zIndex = '1002';
     
     // Add funny text
     const funnyTexts = [
@@ -308,6 +322,28 @@ function runAway() {
     setTimeout(() => {
         noBtn.textContent = 'No 😅';
     }, 2000);
+}
+
+function initNoButtonRunAway() {
+    const noBtn = document.getElementById('noBtn');
+    if (!noBtn) return;
+
+    // Phones/tablets: no hover — move on touch before “click”
+    noBtn.addEventListener(
+        'touchstart',
+        function (e) {
+            e.preventDefault();
+            runAway();
+        },
+        { passive: false }
+    );
+
+    // Desktop: chase on hover (devices that support real hover)
+    noBtn.addEventListener('mouseenter', function () {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            runAway();
+        }
+    });
 }
 
 // Music control

@@ -59,6 +59,25 @@
             </div>
         </section>
 
+        <!-- Romantic Video -->
+        <section class="romantic-video-section">
+            <p class="romantic-video-eyebrow">Captured forever</p>
+            <h2 class="section-title romantic-video-heading">Our Little Piece of Forever 🎬💗</h2>
+            <p class="romantic-video-subtitle">Hit play whenever you miss me—I’m right there beside you.</p>
+            <div class="romantic-video-frame">
+                <video class="romantic-video" controls playsinline preload="metadata"
+                    aria-label="A romantic video memory for Chikuuu">
+                    <!-- MP4 H.264 for all browsers; MOV is HEVC and often fails on Windows Chrome/Edge. -->
+                    <source src="vedio/2026_04_29_01_08_IMG_6733.mp4" type="video/mp4">
+                    <source src="vedio/2026_04_29_01_08_IMG_6733.MOV" type="video/quicktime">
+                    Can't play here?
+                    <a href="vedio/2026_04_29_01_08_IMG_6733.mp4" download>Download the video</a>
+                    — all my love is in it anyway 💕
+                </video>
+                <div class="romantic-video-caption">Filmed with love · every second with you feels like poetry in motion 💕</div>
+            </div>
+        </section>
+
         <!-- Memories Gallery -->
         <section class="memories-section">
             <h2 class="section-title">Our Beautiful Memories 📸💕</h2>
@@ -194,7 +213,7 @@
             <h2 class="section-title">Do you love me? 🥰</h2>
             <div class="fun-buttons">
                 <button class="yes-btn" onclick="sayYes()">Yes 😍</button>
-                <button class="no-btn" id="noBtn" onmouseover="runAway()">No 😅</button>
+                <button type="button" class="no-btn" id="noBtn" aria-label="No (this button runs away)">No 😅</button>
             </div>
             <div id="heartsExplosion" class="hearts-explosion hidden"></div>
         </section>
