@@ -11,6 +11,9 @@
 <body>
     <!-- Floating Hearts Background -->
     <div class="hearts-container"></div>
+    <div class="story-progress-wrap">
+        <div id="storyProgressBar" class="story-progress-bar"></div>
+    </div>
 
     <!-- Landing Page -->
     <section id="landing" class="landing-section">
@@ -32,10 +35,10 @@
         <section class="welcome-section staged-section staged-first">
             <div class="welcome-content">
                 <img src="images/cartoon/dudu-hug-bubu-dudu-kiss.gif" alt="Bubu Dudu Hug" class="welcome-gif">
-                <h1 class="birthday-title">Happy Birthday My Love ❤️</h1>
-                <h2 class="birthday-subtitle">Happy 22nd Birthday My Cutie 🎂💖</h2>
-                <p class="welcome-text">22 years of your beautiful life… and I'm so lucky to be part of it</p>
-                <p class="sub-welcome-text">This little world is made only for you, because you are my everything 💕</p>
+                <h1 class="birthday-title">Happy Birthday, My Chikuuu ❤️</h1>
+                <h2 class="birthday-subtitle">A Love Story Across Miles 🎂💖</h2>
+                <p class="welcome-text">Hey Chikuuu... this is not just a website... it's a small piece of my heart ❤️</p>
+                <p class="sub-welcome-text">Even though miles keep us apart, you are still the closest person to my soul 💫</p>
                 <div class="from-love">From: MOTU 💕</div>
             </div>
         </section>
@@ -80,23 +83,72 @@
 
         <!-- Memories Gallery -->
         <section class="memories-section">
-            <h2 class="section-title">Our Beautiful Memories 📸💕</h2>
+            <h2 class="section-title">Memories With You, Chikuuu 📸💕</h2>
             <div class="gallery-wrapper">
                 <div class="gallery-grid">
-                    <div class="memory-item">
+                    <div class="memory-item memory-story-item">
                         <div class="memory-card">
                             <img src="images/personal/IMG_6761.PNG" alt="Memory 1" class="memory-photo">
                             <div class="memory-overlay">💕</div>
                         </div>
+                        <p class="memory-caption">Every memory with you... is my favorite place to go back to ❤️</p>
                     </div>
-                    <div class="memory-item">
+                    <div class="memory-item memory-story-item">
                         <div class="memory-card">
                             <img src="images/personal/WhatsApp Image 2026-04-30 at 4.12.04 PM (1).jpeg" alt="Memory 2" class="memory-photo">
                             <div class="memory-overlay">🥰</div>
                         </div>
+                        <p class="memory-caption">I don't just remember these moments... I feel them again, every single time 🫶</p>
                     </div>
                 </div>
+                <p class="memory-ending-line">No matter how far we are... these memories keep you right next to me 💖</p>
             </div>
+        </section>
+
+        <!-- I Miss You Section -->
+        <section class="miss-you-section">
+            <h2 class="section-title">I Miss You, Chikuuu 🥺</h2>
+            <div id="missYouLines" class="miss-you-lines">
+                <p class="miss-line">I miss you in ways I can't explain...</p>
+                <p class="miss-line">I miss your presence in my day...</p>
+                <p class="miss-line">I miss talking to you without thinking about time...</p>
+                <p class="miss-line">I just... miss you, Chikuuu ❤️</p>
+            </div>
+        </section>
+
+        <!-- If I Was There Section -->
+        <section class="if-there-section">
+            <h2 class="section-title">If I Was There 🫂</h2>
+            <button id="ifThereBtn" class="if-there-btn">Tap if you miss me too 💗</button>
+            <div id="ifThereMessage" class="if-there-message hidden">
+                <p>If I was there right now...</p>
+                <p>I would sit beside you quietly...</p>
+                <p>hold your hand...</p>
+                <p>look into your eyes...</p>
+                <p>and remind you...</p>
+                <p>how much you mean to me ❤️</p>
+            </div>
+        </section>
+
+        <!-- Future With You -->
+        <section class="future-section">
+            <h2 class="section-title">Future With You 🌙</h2>
+            <div class="future-card">
+                <p>One day, Chikuuu... there will be no distance between us 💫</p>
+                <p>No screens... no waiting... just you and me... together ❤️</p>
+                <p>And I promise... that day will be worth everything we're going through now 🫶</p>
+            </div>
+        </section>
+
+        <!-- Mood Messages -->
+        <section class="mood-section">
+            <h2 class="section-title">Tonight's Mood, Chikuuu 🌧️</h2>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="sad">Sad</button>
+                <button class="mood-btn" data-mood="miss">Miss You</button>
+                <button class="mood-btn" data-mood="sleep">Can't Sleep</button>
+            </div>
+            <div id="moodMessage" class="mood-message smooth-type">Tap a mood and let me speak to your heart...</div>
         </section>
 
         <!-- Reasons I Love You -->
@@ -206,6 +258,44 @@
                     <p class="final-love">You are my forever favorite 💖</p>
                 </div>
             </div>
+            <button id="secretHeart" class="secret-heart-btn" type="button" aria-label="Hidden heart surprise">❤️</button>
+            <div id="secretMessage" class="secret-message hidden">
+                <p>You found this... 🥺❤️</p>
+                <p>Just like I found you... unexpected... but the best thing in my life 💖</p>
+                <p>Happy Birthday, my Chikuuu 🎂✨</p>
+                <p>You mean more to me than words can ever say...</p>
+            </div>
+        </section>
+
+        <!-- Press and Hold Reveal -->
+        <section class="hold-section">
+            <h2 class="section-title">Press and Hold This Heart 🤍</h2>
+            <button id="holdToRevealBtn" class="hold-btn" type="button">Press & Hold</button>
+            <div class="hold-progress-track">
+                <div id="holdProgressFill" class="hold-progress-fill"></div>
+            </div>
+            <div id="holdRevealMessage" class="hold-reveal-message hidden">
+                When life feels heavy, close your eyes... I am still with you.
+                Breathing with you. Praying for you. Loving you, always.
+            </div>
+        </section>
+
+        <!-- Random Love Note -->
+        <section class="random-note-section">
+            <h2 class="section-title">Open a Random Love Note 💌</h2>
+            <button id="randomNoteBtn" class="random-note-btn" type="button">Give Me A Note</button>
+            <div id="randomLoveNote" class="random-love-note smooth-type">Your next love note is waiting...</div>
+        </section>
+
+        <!-- Read This Last -->
+        <section class="read-last-section">
+            <h2 class="section-title">Read This Last, Chikuuu ❤️</h2>
+            <div class="read-last-card">
+                <p class="smooth-type">If you reached here, thank you for staying with my heart this long...</p>
+                <p class="smooth-type">Distance tests us, but it also shows me how real this love is.</p>
+                <p class="smooth-type">I don't just love you on your birthday. I love you in every quiet night, every waiting hour, every prayer.</p>
+                <p class="smooth-type">One day this screen will be replaced by my hand in yours. Until then, I am still yours. Always.</p>
+            </div>
         </section>
 
         <!-- Fun Interaction -->
@@ -223,6 +313,10 @@
             <button id="musicBtn" onclick="toggleMusic()">
                 <span id="musicIcon">🎵</span>
                 <span id="musicText">Play Music</span>
+            </button>
+            <button id="ambientBtn" type="button">
+                <span id="ambientIcon">🌧️</span>
+                <span id="ambientText">Ambient Off</span>
             </button>
             <div class="music-status" id="musicStatus">Music Off</div>
         </div>

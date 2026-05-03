@@ -1,5 +1,12 @@
 // Love message text
-const loveMessage = `From the moment you came into my life, everything started feeling brighter.
+const loveMessage = `Hey Chikuuu... ❤️
+This is not just a website...
+It's a small piece of my heart, made only for you 🥺
+
+Even though miles keep us apart,
+you are still the closest person to my soul 💫
+
+From the moment you came into my life, everything started feeling brighter.
 Your smile became my favorite view, your voice my favorite sound,
 and your happiness my biggest priority.
 
@@ -23,6 +30,17 @@ document.addEventListener('DOMContentLoaded', function() {
     animateMemoryCards();
     createSparkles();
     initNoButtonRunAway();
+    initMemoryStoryReveal();
+    initMissYouReveal();
+    initIfIWasThere();
+    initHiddenHeartSurprise();
+    initMoodMessages();
+    initScrollStorytelling();
+    initPressAndHoldReveal();
+    initRandomLoveNotes();
+    initAmbientMode();
+    initSmoothTypingText();
+    initVideoMusicFocus();
 });
 
 // Generate QR Code for landing page
@@ -103,6 +121,252 @@ function enterLoveStory() {
             startTypingEffect();
         }, 100);
     }, 500);
+}
+
+function initMemoryStoryReveal() {
+    const storyItems = document.querySelectorAll('.memory-story-item');
+    if (storyItems.length === 0) return;
+
+    storyItems.forEach(item => item.classList.add('story-hidden'));
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            storyItems.forEach((item, index) => {
+                setTimeout(() => item.classList.add('story-revealed'), index * 900);
+            });
+            observer.disconnect();
+        });
+    }, { threshold: 0.2 });
+
+    observer.observe(storyItems[0]);
+}
+
+function initMissYouReveal() {
+    const container = document.getElementById('missYouLines');
+    const lines = document.querySelectorAll('.miss-line');
+    if (!container || lines.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            lines.forEach((line, index) => {
+                setTimeout(() => line.classList.add('line-visible'), index * 1000);
+            });
+            observer.disconnect();
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(container);
+}
+
+function initIfIWasThere() {
+    const button = document.getElementById('ifThereBtn');
+    const message = document.getElementById('ifThereMessage');
+    if (!button || !message) return;
+
+    button.addEventListener('click', function () {
+        message.classList.remove('hidden');
+        message.classList.add('if-there-visible');
+        button.textContent = 'Always with you, Chikuuu ❤️';
+        createHeartsExplosion();
+    });
+}
+
+function initHiddenHeartSurprise() {
+    const secretHeart = document.getElementById('secretHeart');
+    const secretMessage = document.getElementById('secretMessage');
+    if (!secretHeart || !secretMessage) return;
+
+    secretHeart.addEventListener('click', function () {
+        secretMessage.classList.toggle('hidden');
+        secretMessage.classList.toggle('secret-visible');
+        createConfetti();
+    });
+}
+
+function typeText(target, text, speed = 28, startDelay = 0) {
+    if (!target) return;
+    clearTimeout(target._typingTimeout);
+    target.textContent = '';
+    let index = 0;
+
+    function typeNext() {
+        if (index >= text.length) return;
+        target.textContent += text.charAt(index);
+        index += 1;
+        target._typingTimeout = setTimeout(typeNext, speed);
+    }
+
+    target._typingTimeout = setTimeout(typeNext, startDelay);
+}
+
+function initMoodMessages() {
+    const moodButtons = document.querySelectorAll('.mood-btn');
+    const moodMessage = document.getElementById('moodMessage');
+    if (moodButtons.length === 0 || !moodMessage) return;
+
+    const moodTexts = {
+        sad: 'If you feel sad, Chikuuu... lean on my love tonight. You are never alone in this world.',
+        miss: 'I miss you too. In little moments, in busy hours, in the silence after every day.',
+        sleep: 'If you cannot sleep, close your eyes and imagine my hand on your forehead, calming your heart.'
+    };
+
+    moodButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const mood = btn.dataset.mood;
+            const text = moodTexts[mood] || 'I love you, Chikuuu.';
+            moodButtons.forEach(item => item.classList.remove('active'));
+            btn.classList.add('active');
+            typeText(moodMessage, text, 26, 120);
+        });
+    });
+}
+
+function initScrollStorytelling() {
+    const progressBar = document.getElementById('storyProgressBar');
+    const storySections = document.querySelectorAll('#mainContent section');
+    const mainContent = document.getElementById('mainContent');
+
+    if (!progressBar || storySections.length === 0 || !mainContent) return;
+
+    window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - window.innerHeight;
+        const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('story-active');
+            }
+        });
+    }, { threshold: 0.18 });
+
+    storySections.forEach(section => sectionObserver.observe(section));
+}
+
+function initPressAndHoldReveal() {
+    const holdBtn = document.getElementById('holdToRevealBtn');
+    const fill = document.getElementById('holdProgressFill');
+    const reveal = document.getElementById('holdRevealMessage');
+    if (!holdBtn || !fill || !reveal) return;
+
+    let holdStart = 0;
+    let timer = null;
+    let done = false;
+    const holdDurationMs = 1600;
+
+    function resetHold() {
+        if (done) return;
+        clearInterval(timer);
+        fill.style.width = '0%';
+        holdStart = 0;
+    }
+
+    function beginHold() {
+        if (done) return;
+        holdStart = Date.now();
+        timer = setInterval(() => {
+            const elapsed = Date.now() - holdStart;
+            const progress = Math.min((elapsed / holdDurationMs) * 100, 100);
+            fill.style.width = `${progress}%`;
+            if (progress >= 100) {
+                clearInterval(timer);
+                done = true;
+                reveal.classList.remove('hidden');
+                holdBtn.textContent = 'Always Yours ❤️';
+                typeText(reveal, reveal.textContent, 22, 80);
+                createHeartsExplosion();
+            }
+        }, 40);
+    }
+
+    holdBtn.addEventListener('mousedown', beginHold);
+    holdBtn.addEventListener('touchstart', beginHold, { passive: true });
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(eventName => {
+        holdBtn.addEventListener(eventName, resetHold);
+    });
+}
+
+function initRandomLoveNotes() {
+    const button = document.getElementById('randomNoteBtn');
+    const output = document.getElementById('randomLoveNote');
+    if (!button || !output) return;
+
+    const notes = [
+        'If I could, I would pause time just to stay in one hug with you.',
+        'You are my soft place, even from far away.',
+        'Chikuuu, your smile is still my favorite sunrise.',
+        'Long distance taught me this: my heart reaches you before I do.',
+        'No matter how busy the day gets, loving you stays easy.'
+    ];
+
+    button.addEventListener('click', function () {
+        const note = notes[Math.floor(Math.random() * notes.length)];
+        typeText(output, note, 24, 100);
+    });
+}
+
+function initAmbientMode() {
+    const ambientBtn = document.getElementById('ambientBtn');
+    const ambientIcon = document.getElementById('ambientIcon');
+    const ambientText = document.getElementById('ambientText');
+    if (!ambientBtn || !ambientIcon || !ambientText) return;
+
+    const rainOverlay = document.createElement('div');
+    rainOverlay.className = 'rain-overlay hidden';
+    document.body.appendChild(rainOverlay);
+
+    let enabled = false;
+    let rainTimer = null;
+
+    function spawnDrop() {
+        const drop = document.createElement('span');
+        drop.className = 'rain-drop';
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.animationDuration = `${0.8 + Math.random() * 0.8}s`;
+        rainOverlay.appendChild(drop);
+        setTimeout(() => drop.remove(), 1800);
+    }
+
+    ambientBtn.addEventListener('click', function () {
+        enabled = !enabled;
+        document.body.classList.toggle('ambient-on', enabled);
+        rainOverlay.classList.toggle('hidden', !enabled);
+        ambientIcon.textContent = enabled ? '🌙' : '🌧️';
+        ambientText.textContent = enabled ? 'Ambient On' : 'Ambient Off';
+
+        if (enabled) {
+            rainTimer = setInterval(spawnDrop, 120);
+        } else {
+            clearInterval(rainTimer);
+        }
+    });
+}
+
+function initSmoothTypingText() {
+    const textElements = document.querySelectorAll('.smooth-type');
+    if (textElements.length === 0) return;
+
+    textElements.forEach(el => {
+        const fullText = el.textContent.trim();
+        el.dataset.fullText = fullText;
+        el.textContent = '';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const text = entry.target.dataset.fullText || '';
+            typeText(entry.target, text, 24, 120);
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.3 });
+
+    textElements.forEach(el => observer.observe(el));
 }
 
 // Typing effect for love message
@@ -349,11 +613,29 @@ function initNoButtonRunAway() {
 // Music control
 let isPlaying = false;
 let audio = null;
+let musicPausedByVideo = false;
+
+function setMusicUI(state) {
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+    const musicStatus = document.getElementById('musicStatus');
+    if (!musicIcon || !musicText || !musicStatus) return;
+
+    if (state === 'playing') {
+        musicIcon.textContent = '🔇';
+        musicText.textContent = 'Pause Music';
+        musicStatus.textContent = 'Music Playing';
+        musicStatus.style.color = '#4CAF50';
+    } else {
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Play Music';
+        musicStatus.textContent = 'Music Paused';
+        musicStatus.style.color = '#ff9800';
+    }
+}
 
 function toggleMusic() {
     const musicBtn = document.getElementById('musicBtn');
-    const musicIcon = document.getElementById('musicIcon');
-    const musicText = document.getElementById('musicText');
     const musicStatus = document.getElementById('musicStatus');
     
     if (!isPlaying) {
@@ -367,10 +649,8 @@ function toggleMusic() {
         // Play music
         audio.play().then(() => {
             isPlaying = true;
-            musicIcon.textContent = '🔇';
-            musicText.textContent = 'Pause Music';
-            musicStatus.textContent = 'Music Playing';
-            musicStatus.style.color = '#4CAF50';
+            musicPausedByVideo = false;
+            setMusicUI('playing');
         }).catch(error => {
             console.log('Audio play failed:', error);
             musicStatus.textContent = 'Music Error';
@@ -382,11 +662,47 @@ function toggleMusic() {
             audio.pause();
         }
         isPlaying = false;
-        musicIcon.textContent = '🎵';
-        musicText.textContent = 'Play Music';
-        musicStatus.textContent = 'Music Paused';
-        musicStatus.style.color = '#ff9800';
+        musicPausedByVideo = false;
+        setMusicUI('paused');
     }
+}
+
+function initVideoMusicFocus() {
+    const video = document.querySelector('video.romantic-video');
+    if (!video) return;
+
+    function pauseMusicForVideo() {
+        if (!audio || !isPlaying) return;
+        // Only mark as paused-by-video when music was actually playing
+        try {
+            audio.pause();
+        } catch (_) {}
+        musicPausedByVideo = true;
+        isPlaying = false;
+        setMusicUI('paused');
+    }
+
+    function resumeMusicAfterVideo() {
+        if (!audio || !musicPausedByVideo) return;
+        // Try to resume; browsers may block autoplay without user gesture
+        audio.play().then(() => {
+            isPlaying = true;
+            musicPausedByVideo = false;
+            setMusicUI('playing');
+        }).catch(() => {
+            // If blocked, keep it paused; user can tap Play Music
+            isPlaying = false;
+            setMusicUI('paused');
+        });
+    }
+
+    // When video starts, pause background music
+    video.addEventListener('play', pauseMusicForVideo);
+    video.addEventListener('playing', pauseMusicForVideo);
+
+    // When video pauses/ends, resume music only if we paused it
+    video.addEventListener('pause', resumeMusicAfterVideo);
+    video.addEventListener('ended', resumeMusicAfterVideo);
 }
 
 // Auto-start music when page loads (optional)
@@ -474,5 +790,4 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// Initialize sparkles
-createSparkles();
+// Sparkles are initialized in DOMContentLoaded
